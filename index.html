@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>Shanti Workouts</title>
+<style>
+:root{--bg:#f4f7f3;--card:#fff;--ink:#20352d;--muted:#687970;--accent:#24745a;--soft:#e7f1eb;--line:#dfe8e1;--shadow:0 8px 24px #1d382012}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#173f35,#286d55);color:white;padding:28px 18px 32px}
+.wrap{max-width:940px;margin:auto;padding:0 16px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:16px}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.8}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0}.tagline{margin:8px 0 0;opacity:.85}.brand-icon{font-size:48px}
+main{padding:22px 0 42px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.progress-head,.section-head,.day-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.progress-number{font-size:25px;font-weight:800;color:var(--accent)}.track{height:10px;background:#e8eee9;border-radius:99px;overflow:hidden;margin:10px 0 7px}.fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s}
+.small{font-size:13px;color:var(--muted)}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{border:1px solid var(--line);border-radius:12px;padding:10px 4px;background:white;color:var(--ink);cursor:pointer;font-weight:650;font-size:12px}
+.day span{display:block;font-size:19px;margin-top:4px}.day.active{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+h2{font-size:19px;margin:0}h3{font-size:17px;margin:0}.pill{background:var(--soft);color:var(--accent);padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.exercise{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0;padding-bottom:0}
+.exercise input{width:21px;height:21px;accent-color:var(--accent);flex-shrink:0;cursor:pointer}
+.exercise-main{flex:1;min-width:0}.exercise-name{font-weight:700}.exercise.done .exercise-name{text-decoration:line-through;color:var(--muted)}
+.status{font-size:12px;color:var(--muted)}.tip{background:#f0f5f1;border-radius:12px;padding:13px;margin-top:15px;font-size:14px}
+ul{padding-left:20px;margin:8px 0 0}li{margin:5px 0}.footer{text-align:center;color:var(--muted);font-size:12px;padding:8px}
+button:focus-visible,input:focus-visible{outline:3px solid #8abca3;outline-offset:3px}
+.reset{border:0;background:transparent;color:var(--muted);text-decoration:underline;cursor:pointer;padding:8px}
+@media(max-width:540px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:15px}.brand-icon{font-size:38px}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><div><div class="eyebrow">YOUR PERSONAL FITNESS TRACKER</div><h1>Shanti <span style="color:#b8e3c9">Workouts</span></h1><p class="tagline">Move better. Get stronger. Stay consistent.</p></div><div class="brand-icon" aria-hidden="true">🏋️</div></div></header>
+<main class="wrap">
+<section class="card" aria-label="Weekly progress">
+ <div class="progress-head"><strong>Weekly progress</strong><span class="progress-number" id="percent">0%</span></div>
+ <div class="track"><div class="fill" id="progress"></div></div>
+ <div class="progress-head small"><span id="count">0 exercises completed</span><span id="daysDone">0 / 7 days</span></div>
+</section>
+<section style="margin-bottom:16px">
+ <div class="section-head" style="margin-bottom:10px"><h2>Choose your workout day</h2><span class="small">Select a day</span></div>
+ <div class="days" id="dayButtons"></div>
+</section>
+<section class="card">
+ <div class="day-head"><div><div class="eyebrow" style="color:var(--muted)" id="dayLabel">MONDAY</div><h2 id="dayTitle">Upper Back + Posture</h2></div><div style="font-size:32px" id="dayEmoji">💪</div></div>
+ <p class="small" id="description"></p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px"><span class="pill" id="duration"></span><span class="pill" id="type"></span></div>
+ <div class="section-head" style="margin-bottom:5px"><h3>Today's exercises</h3><span class="small" id="todayCount"></span></div>
+ <div id="exerciseList"></div>
+ <div class="tip"><strong>Today's completion</strong><div class="track"><div class="fill" id="todayProgress"></div></div><div class="small" id="todayMessage">One exercise at a time!</div></div>
+</section>
+<section class="card">
+ <h2>Workout reminders</h2>
+ <ul class="small">
+  <li>Warm up for 5–7 minutes before training.</li>
+  <li>Use light weights and controlled movements.</li>
+  <li>Keep your neck in a comfortable, neutral position.</li>
+  <li>Take a movement break every 30–45 minutes when sitting.</li>
+  <li>Stop any exercise that increases your neck or back pain.</li>
+ </ul>
+ <p class="small" style="margin-top:12px">Your checkmarks are saved in this browser on this device. They are not synced across devices.</p>
+</section>
+<div class="section-head"><span class="small">SHANTI WORKOUTS · CONSISTENCY OVER PERFECTION</span><button class="reset" id="reset">Reset week</button></div>
+<div id="resetPanel" class="card" hidden><strong>Reset all weekly progress?</strong><div style="display:flex;gap:8px;margin-top:12px"><button class="pill" id="cancelReset">Cancel</button><button class="pill" id="confirmReset" style="background:var(--accent);color:white">Reset all</button></div></div>
+<p class="footer">This is a general exercise tracker, not a medical treatment plan.</p>
+</main>
+<script>
+const workouts=[
+{name:"Monday",short:"MON",emoji:"💪",title:"Upper Back + Posture",duration:"45–55 min",type:"Strength",desc:"Build a stronger upper back and improve muscular endurance.",ex:[["Chest-supported row","3 × 12","Upper back"],["Cable face pulls","2 × 12–15","Rear shoulders"],["Neutral-grip lat pulldown","2 × 12","Lats"],["Reverse pec deck","2 × 15","Rear deltoids"],["Chin tucks","2 × 10","Neck control"]]},
+{name:"Tuesday",short:"TUE",emoji:"🦵",title:"Legs + Core",duration:"40–50 min",type:"Strength",desc:"Strengthen your lower body and core.",ex:[["Leg press","3 × 12","Legs"],["Seated leg curl","3 × 12","Hamstrings"],["Glute bridges","2 × 15","Glutes"],["Calf raises","2 × 15","Calves"],["Dead bug","2 × 10 each side","Core"],["Bird dog","2 × 10 each side","Core stability"]]},
+{name:"Wednesday",short:"WED",emoji:"🧘",title:"Recovery + Mobility",duration:"25–35 min",type:"Recovery",desc:"A gentle day for mobility and recovery.",ex:[["Treadmill walking","15–20 min","Cardio"],["Doorway chest stretch","2 × 30 sec","Chest mobility"],["Thoracic extension","2 × 8","Upper back mobility"],["Gentle upper trapezius stretch","2 × 20 sec each side","Neck mobility"],["Shoulder blade squeezes","2 × 12","Posture"]]},
+{name:"Thursday",short:"THU",emoji:"🏋️",title:"Back + Rear Shoulders",duration:"40–50 min",type:"Strength",desc:"Train back and shoulder endurance with controlled movements.",ex:[["Seated cable row","3 × 12","Back"],["Single-arm cable row","2 × 12 each side","Back"],["Cable face pulls","2 × 15","Rear shoulders"],["Incline bench Y raises","2 × 10","Upper back"],["Chin tucks","2 × 10","Neck control"]]},
+{name:"Friday",short:"FRI",emoji:"💪",title:"Chest + Arms + Core",duration:"35–45 min",type:"Strength",desc:"Train your chest, arms and core without straining your neck.",ex:[["Machine chest press","2 × 12","Chest"],["Cable bicep curls","2 × 12","Biceps"],["Triceps rope pushdown","2 × 12","Triceps"],["Pallof press","2 × 10 each side","Core"],["Plank","2 × 15–20 sec","Core"]]},
+{name:"Saturday",short:"SAT",emoji:"🔥",title:"Full Body + Mobility",duration:"30–40 min",type:"Mixed",desc:"A light full-body session to finish the week.",ex:[["Goblet squat","2 × 12","Legs"],["Chest-supported row","2 × 12","Back"],["Glute bridges","2 × 15","Glutes"],["Bird dog","2 × 10 each side","Core"],["Walking","15 min","Cardio"]]},
+{name:"Sunday",short:"SUN",emoji:"🌿",title:"Rest + Recovery",duration:"Rest day",type:"Recovery",desc:"Let your body recover. Optional relaxed walking.",ex:[["Relaxed walk (optional)","20 min","Recovery"],["Gentle chest stretch (optional)","2 × 20 sec","Mobility"],["Gentle thoracic mobility (optional)","5 repetitions","Mobility"]]}
+];
+let selected=0,completed={};
+try{completed=JSON.parse(localStorage.getItem("shanti-workouts-v1")||"{}")||{}}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem("shanti-workouts-v1",JSON.stringify(completed))}catch(e){}}
+function render(){
+ const d=workouts[selected];let total=0,done=0,fullDays=0;
+ workouts.forEach((day,i)=>{let all=true;day.ex.forEach((_,j)=>{total++;if(completed[i+"-"+j])done++;else all=false});if(all)fullDays++});
+ $("dayButtons").innerHTML="";
+ workouts.forEach((day,i)=>{const b=document.createElement("button");b.className="day"+(i===selected?" active":"");b.innerHTML=day.short+"<span>"+day.emoji+"</span>";b.setAttribute("aria-pressed",String(i===selected));if(day.ex.every((_,j)=>completed[i+"-"+j]))b.title="All exercises completed";b.addEventListener("click",()=>{selected=i;render()});$("dayButtons").appendChild(b)});
+ $("dayLabel").textContent=d.name.toUpperCase();$("dayTitle").textContent=d.title;$("dayEmoji").textContent=d.emoji;$("description").textContent=d.desc;$("duration").textContent="⏱ "+d.duration;$("type").textContent=d.type;
+ const list=$("exerciseList");list.innerHTML="";
+ d.ex.forEach((e,j)=>{const key=selected+"-"+j;const row=document.createElement("label");row.className="exercise"+(completed[key]?" done":"");const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!completed[key];cb.setAttribute("aria-label","Mark "+e[0]+" complete");cb.addEventListener("change",()=>{if(cb.checked)completed[key]=true;else delete completed[key];save();render()});const info=document.createElement("span");info.className="exercise-main";const name=document.createElement("span");name.className="exercise-name";name.textContent=e[0];const meta=document.createElement("span");meta.className="small";meta.style.display="block";meta.textContent=e[1]+" · "+e[2];info.append(name,meta);const status=document.createElement("span");status.className="status";status.textContent=completed[key]?"Done":"To do";row.append(cb,info,status);list.append(row)});
+ const today=d.ex.filter((_,j)=>completed[selected+"-"+j]).length,p=Math.round(today/d.ex.length*100);
+ $("todayCount").textContent=today+" / "+d.ex.length+" done";$("todayProgress").style.width=p+"%";$("todayMessage").textContent=p===100?"🎉 You completed today's plan!":today?"Nice progress. Keep going!":"Ready when you are. Start with your warm-up.";
+ $("percent").textContent=Math.round(done/total*100)+"%";$("progress").style.width=(done/total*100)+"%";$("count").textContent=done+" of "+total+" exercises completed";$("daysDone").textContent=fullDays+" / 7 days";
+}
+$("reset").addEventListener("click",()=>$("resetPanel").hidden=false);$("cancelReset").addEventListener("click",()=>$("resetPanel").hidden=true);$("confirmReset").addEventListener("click",()=>{completed={};save();$("resetPanel").hidden=true;render()});
+render();
+</script>
+</body>
+</html>
